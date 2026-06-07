@@ -1,0 +1,228 @@
+import { Suspense } from 'react'
+import { ShaderGradientCanvas, ShaderGradient } from '@shadergradient/react'
+import { motion } from 'framer-motion'
+
+function App() {
+  return (
+    <div className="h-screen w-full overflow-y-auto snap-y snap-mandatory scroll-smooth bg-black">
+      {/* Background Shader */}
+      <div className="fixed inset-0 z-0 bg-black">
+        <ShaderGradientCanvas
+          style={{ 
+            position: 'absolute', 
+            top: 0, 
+            left: 0, 
+            width: '100%', 
+            height: '100%',
+            pointerEvents: 'none'
+          }}
+          pixelDensity={1}
+          fov={45}
+        >
+          <Suspense fallback={null}>
+            <ShaderGradient
+              control="props"
+              animate="on"
+              brightness={1}
+              cAzimuthAngle={180}
+              cDistance={2.8}
+              cPolarAngle={80}
+              cameraZoom={9.1}
+              color1="#606080"
+              color2="#387fd7"
+              color3="#212121"
+              envPreset="city"
+              grain="on"
+              lightType="3d"
+              positionX={0}
+              positionY={0}
+              positionZ={0}
+              range="disabled"
+              rangeEnd={40}
+              rangeStart={0}
+              reflection={0.1}
+              rotationX={50}
+              rotationY={0}
+              rotationZ={-60}
+              shader="defaults"
+              type="waterPlane"
+              uAmplitude={0}
+              uDensity={1.5}
+              uFrequency={0}
+              uSpeed={0.3}
+              uStrength={1.5}
+              uTime={8}
+              wireframe={false}
+            />
+          </Suspense>
+        </ShaderGradientCanvas>
+      </div>
+
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-6 backdrop-blur-md bg-black/20">
+        <motion.div 
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="text-2xl font-bold text-white tracking-tighter"
+        >
+          OG
+        </motion.div>
+        <motion.div 
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex gap-8 text-sm font-medium text-white/70"
+        >
+          <a href="#home" className="hover:text-white transition-colors">Home</a>
+          <a href="#about" className="hover:text-white transition-colors">About</a>
+          <a href="#projects" className="hover:text-white transition-colors">Projects</a>
+          <a href="#contact" className="hover:text-white transition-colors">Contact</a>
+        </motion.div>
+      </nav>
+
+      {/* Slide 1: Hero */}
+      <section id="home" className="relative h-screen w-full snap-start flex items-center justify-center p-8 overflow-hidden">
+        <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center h-full pt-20">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="relative z-10 space-y-8"
+          >
+            {/* Localized Gradient Blur */}
+            <div className="absolute -inset-10 bg-[#387fd7]/20 blur-[120px] rounded-full -z-10 animate-pulse"></div>
+            
+            <h1 className="text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] text-white">
+              Omar <br /> Gadelrab
+            </h1>
+            <p className="text-xl md:text-2xl text-white/80 leading-relaxed font-light max-w-xl">
+              Hi, I'm Omar, a sophomore at Lynbrook High who's passionate about problem-solving. 
+              Whether it's problems in code, technology, math problems or just legos, 
+              I see everything as a problem and solution.
+            </p>
+            <div className="pt-4">
+              <a href="#contact" className="inline-block group relative px-10 py-4 bg-white text-black font-bold rounded-full overflow-hidden transition-all hover:scale-105 active:scale-95">
+                <span className="relative z-10">Get in touch</span>
+                <div className="absolute inset-0 bg-[#387fd7] translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+              </a>
+            </div>
+          </motion.div>
+          
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9, x: 50 }}
+            whileInView={{ opacity: 1, scale: 1, x: 0 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+            className="h-full flex items-end justify-center lg:justify-end"
+          >
+            <div className="relative w-full h-[80vh] lg:h-full group">
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 pointer-events-none"></div>
+              <img 
+                src="/pro.heic" 
+                alt="Omar Gadelrab" 
+                className="w-full h-full object-cover object-top filter contrast-[1.1] grayscale hover:grayscale-0 transition-all duration-700"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop';
+                }}
+              />
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Slide 2: About Me */}
+      <section id="about" className="relative h-screen w-full snap-start flex flex-col items-center justify-center p-8 bg-white/5 backdrop-blur-3xl border-t border-white/10">
+        <motion.h2 
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          className="text-4xl md:text-6xl font-black text-white tracking-tighter mb-12 self-start"
+        >
+          About me
+        </motion.h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-7xl h-[60vh]">
+          {/* Wrestling */}
+          <motion.div 
+            whileHover={{ y: -10 }}
+            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-black/40"
+          >
+            <img src="/wrestle.JPG" className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+            <div className="absolute bottom-6 left-6">
+              <h3 className="text-2xl font-bold text-white tracking-tight">Wrestling</h3>
+            </div>
+          </motion.div>
+
+          {/* Football */}
+          <motion.div 
+            whileHover={{ y: -10 }}
+            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-black/40"
+          >
+            <img src="/football.jpg" className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+            <div className="absolute bottom-6 left-6">
+              <h3 className="text-2xl font-bold text-white tracking-tight">Football</h3>
+            </div>
+          </motion.div>
+
+          {/* Coding and Math */}
+          <motion.div 
+            whileHover={{ y: -10 }}
+            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-black/40"
+          >
+            <img src="/math.png" className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+            <div className="absolute bottom-6 left-6">
+              <h3 className="text-2xl font-bold text-white tracking-tight text-balance leading-tight">Coding and Math</h3>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Slide 3: Contact */}
+      <section id="contact" className="relative h-screen w-full snap-start flex flex-col items-center justify-center p-8 bg-black/40 backdrop-blur-3xl border-t border-white/10">
+        <motion.h2 
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          className="text-4xl md:text-6xl font-black text-white tracking-tighter mb-12 self-start"
+        >
+          Get in touch
+        </motion.h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-5xl h-[50vh]">
+          {/* Email Section */}
+          <motion.a 
+            href="mailto:Omar.msi.gad@gmail.com"
+            whileHover={{ y: -10 }}
+            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 flex flex-col items-center justify-center p-12 text-center"
+          >
+            <div className="absolute inset-0 z-0">
+              <img src="/mail.png" className="w-full h-full object-contain opacity-20 group-hover:opacity-40 transition-opacity duration-500 scale-75" />
+            </div>
+            <div className="relative z-10">
+              <h3 className="text-3xl font-bold text-white mb-2">Email</h3>
+              <p className="text-white/60 text-lg">Omar.msi.gad@gmail.com</p>
+            </div>
+          </motion.a>
+
+          {/* GitHub Section */}
+          <motion.a 
+            href="https://github.com/omarmsigad-collab"
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ y: -10 }}
+            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 flex flex-col items-center justify-center p-12 text-center"
+          >
+            <div className="absolute inset-0 z-0">
+              <img src="/github.png" className="w-full h-full object-contain opacity-20 group-hover:opacity-40 transition-opacity duration-500 scale-75" />
+            </div>
+            <div className="relative z-10">
+              <h3 className="text-3xl font-bold text-white mb-2">GitHub</h3>
+              <p className="text-white/60 text-lg">omarmsigad-collab</p>
+            </div>
+          </motion.a>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+export default App
