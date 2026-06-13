@@ -3,6 +3,13 @@ import { ShaderGradientCanvas, ShaderGradient } from '@shadergradient/react'
 import { motion } from 'framer-motion'
 
 function App() {
+  const scrollTo = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
   return (
     <div className="h-screen w-full overflow-y-auto snap-y snap-mandatory scroll-smooth bg-black">
       {/* Background Shader */}
@@ -72,10 +79,10 @@ function App() {
           animate={{ opacity: 1, y: 0 }}
           className="flex gap-8 text-sm font-medium text-white/70"
         >
-          <a href="#home" className="hover:text-white transition-colors">Home</a>
-          <a href="#about" className="hover:text-white transition-colors">About</a>
-          <a href="#projects" className="hover:text-white transition-colors">Projects</a>
-          <a href="#contact" className="hover:text-white transition-colors">Contact</a>
+          <button onClick={() => scrollTo('home')} className="hover:text-white transition-colors cursor-pointer">Home</button>
+          <button onClick={() => scrollTo('about')} className="hover:text-white transition-colors cursor-pointer">About</button>
+          <button onClick={() => scrollTo('projects')} className="hover:text-white transition-colors cursor-pointer text-white">Projects</button>
+          <button onClick={() => scrollTo('contact')} className="hover:text-white transition-colors cursor-pointer">Contact</button>
         </motion.div>
       </nav>
 
@@ -99,11 +106,21 @@ function App() {
               Whether it's problems in code, technology, math problems or just legos, 
               I see everything as a problem and solution.
             </p>
-            <div className="pt-4">
-              <a href="#contact" className="inline-block group relative px-10 py-4 bg-white text-black font-bold rounded-full overflow-hidden transition-all hover:scale-105 active:scale-95">
+            <div className="pt-4 flex gap-4">
+              <button 
+                onClick={() => scrollTo('projects')}
+                className="inline-block group relative px-10 py-4 bg-white/10 text-white font-bold rounded-full overflow-hidden transition-all hover:scale-105 active:scale-95 border-2 border-[#387fd7]"
+              >
+                <span className="relative z-10">Projects</span>
+                <div className="absolute inset-0 bg-[#387fd7]/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+              </button>
+              <button 
+                onClick={() => scrollTo('contact')}
+                className="inline-block group relative px-10 py-4 bg-white text-black font-bold rounded-full overflow-hidden transition-all hover:scale-105 active:scale-95"
+              >
                 <span className="relative z-10">Get in touch</span>
                 <div className="absolute inset-0 bg-[#387fd7] translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
-              </a>
+              </button>
             </div>
           </motion.div>
           
@@ -177,7 +194,54 @@ function App() {
         </div>
       </section>
 
-      {/* Slide 3: Contact */}
+      {/* Slide 3: Projects */}
+      <section id="projects" className="relative h-screen w-full snap-start flex flex-col items-center justify-center p-8 bg-black/40 backdrop-blur-3xl border-t border-white/10">
+        <motion.h2 
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          className="text-4xl md:text-6xl font-black text-white tracking-tighter mb-12 self-start"
+        >
+          Projects
+        </motion.h2>
+
+        <div className="w-full max-w-6xl">
+          {/* DermaNet Project */}
+          <motion.a 
+            href="https://github.com/omarmsigad-collab/DermaNet"
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ y: -5, scale: 1.01 }}
+            className="group relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-white/5 flex flex-col md:flex-row items-center gap-8 md:gap-12 p-8 md:p-12 transition-all duration-300 hover:bg-white/10"
+          >
+            {/* Image Container */}
+            <div className="w-full md:w-1/2 aspect-square md:aspect-video rounded-2xl overflow-hidden bg-black/20">
+              <img 
+                src="/cancer.png" 
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                alt="DermaNet Project"
+              />
+            </div>
+
+            {/* Content Container */}
+            <div className="flex-1 space-y-4">
+              <div className="inline-block px-4 py-1 rounded-full bg-[#387fd7]/20 border border-[#387fd7]/30 text-[#387fd7] text-sm font-bold tracking-wider uppercase mb-2">
+                Featured Project
+              </div>
+              <h3 className="text-4xl md:text-5xl font-bold text-white tracking-tight">DermaNet</h3>
+              <p className="text-xl text-white/70 leading-relaxed font-light">
+                An advanced skin cancer detection system leveraging deep learning to assist in early diagnosis. 
+                Built with precision and a focus on healthcare accessibility.
+              </p>
+              <div className="flex items-center gap-2 text-[#387fd7] font-bold group-hover:gap-4 transition-all pt-4">
+                View on GitHub 
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+              </div>
+            </div>
+          </motion.a>
+        </div>
+      </section>
+
+      {/* Slide 4: Contact */}
       <section id="contact" className="relative h-screen w-full snap-start flex flex-col items-center justify-center p-8 bg-black/40 backdrop-blur-3xl border-t border-white/10">
         <motion.h2 
           initial={{ opacity: 0, y: -20 }}
