@@ -1,8 +1,28 @@
-import { Suspense } from 'react'
+import { Suspense, useState } from 'react'
 import { ShaderGradientCanvas, ShaderGradient } from '@shadergradient/react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 
 function App() {
+  const [activeAbout, setActiveAbout] = useState<string | null>(null);
+
+  const aboutContent = {
+    wrestling: {
+      title: "Wrestling",
+      image: "/wrestle.JPG",
+      text: "I’ve been wrestling for 5 years, originally drawn to the sport through an interest in martial arts. Wrestling has shaped me into a disciplined, focused, and resilient athlete, teaching me how to handle failure, build strong work ethic, and develop leadership on and off the mat.\n\nMy style is technical with a scrappy edge, built on mental toughness and staying composed under pressure. I’m a Santa Clara County champion, and I take pride in the consistency it took to reach that level. My goal is to qualify for state as I continue improving every day with a disciplined and focused mindset."
+    },
+    football: {
+      title: "Football",
+      image: "/football.jpg",
+      text: "I am in my second year of playing football, originally introduced to the sport through a family tradition. Over time, football has helped me develop discipline, composure, and a strong sense of responsibility both on and off the field.\n\nI play quarterback as a pocket passer, with my strongest attribute being my ability to stay composed under pressure. I focus on making smart, controlled decisions and leading the offense with confidence and stability.\n\nMy goal is to continue developing as a leader for my team, earning trust through consistency, preparation, and a disciplined mindset."
+    },
+    coding: {
+      title: "Coding and Math",
+      image: "/math.png",
+      text: "I have been coding for 3 years, focused on problem solving through machine learning, AI, and app development. I enjoy building projects end-to-end, including a cancer classification model for malignant and benign detection.\n\nIn math, I am strong with a focus on trigonometry and visual problem solving. I have also tutored friends, which has strengthened my understanding and communication of concepts.\n\nI enjoy combining math and coding to solve real problems and aim to continue advancing into higher levels of math while building larger, real-world AI projects."
+    }
+  }
+
   const scrollTo = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -155,42 +175,92 @@ function App() {
           About me
         </motion.h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-7xl h-[60vh]">
-          {/* Wrestling */}
-          <motion.div 
-            whileHover={{ y: -10 }}
-            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-black/40"
-          >
-            <img src="/wrestle.JPG" className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity duration-500" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
-            <div className="absolute bottom-6 left-6">
-              <h3 className="text-2xl font-bold text-white tracking-tight">Wrestling</h3>
-            </div>
-          </motion.div>
+        <div className="relative w-full max-w-7xl h-[60vh]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full h-full">
+            {/* Wrestling */}
+            <motion.div 
+              onClick={() => setActiveAbout('wrestling')}
+              whileHover={{ y: -10 }}
+              className="group relative overflow-hidden rounded-3xl border border-white/10 bg-black/40 cursor-pointer"
+            >
+              <img src="/wrestle.JPG" className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+              <div className="absolute bottom-6 left-6">
+                <h3 className="text-2xl font-bold text-white tracking-tight">Wrestling</h3>
+                <p className="text-white/50 text-sm opacity-0 group-hover:opacity-100 transition-opacity">Click to learn more</p>
+              </div>
+            </motion.div>
 
-          {/* Football */}
-          <motion.div 
-            whileHover={{ y: -10 }}
-            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-black/40"
-          >
-            <img src="/football.jpg" className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity duration-500" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
-            <div className="absolute bottom-6 left-6">
-              <h3 className="text-2xl font-bold text-white tracking-tight">Football</h3>
-            </div>
-          </motion.div>
+            {/* Football */}
+            <motion.div 
+              onClick={() => setActiveAbout('football')}
+              whileHover={{ y: -10 }}
+              className="group relative overflow-hidden rounded-3xl border border-white/10 bg-black/40 cursor-pointer"
+            >
+              <img src="/football.jpg" className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+              <div className="absolute bottom-6 left-6">
+                <h3 className="text-2xl font-bold text-white tracking-tight">Football</h3>
+                <p className="text-white/50 text-sm opacity-0 group-hover:opacity-100 transition-opacity">Click to learn more</p>
+              </div>
+            </motion.div>
 
-          {/* Coding and Math */}
-          <motion.div 
-            whileHover={{ y: -10 }}
-            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-black/40"
-          >
-            <img src="/math.png" className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity duration-500" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
-            <div className="absolute bottom-6 left-6">
-              <h3 className="text-2xl font-bold text-white tracking-tight text-balance leading-tight">Coding and Math</h3>
-            </div>
-          </motion.div>
+            {/* Coding and Math */}
+            <motion.div 
+              onClick={() => setActiveAbout('coding')}
+              whileHover={{ y: -10 }}
+              className="group relative overflow-hidden rounded-3xl border border-white/10 bg-black/40 cursor-pointer"
+            >
+              <img src="/math.png" className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+              <div className="absolute bottom-6 left-6">
+                <h3 className="text-2xl font-bold text-white tracking-tight text-balance leading-tight">Coding and Math</h3>
+                <p className="text-white/50 text-sm opacity-0 group-hover:opacity-100 transition-opacity">Click to learn more</p>
+              </div>
+            </motion.div>
+          </div>
+
+          <AnimatePresence>
+            {activeAbout && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                className="absolute inset-0 z-20 flex items-center justify-center"
+              >
+                <div className="relative w-full h-full bg-black/90 backdrop-blur-3xl rounded-3xl border border-white/20 p-8 md:p-12 overflow-y-auto">
+                  <button 
+                    onClick={() => setActiveAbout(null)}
+                    className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors z-30"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                  </button>
+                  
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div className="relative aspect-video lg:aspect-square rounded-2xl overflow-hidden border border-white/10">
+                      <img 
+                        src={aboutContent[activeAbout as keyof typeof aboutContent].image} 
+                        className="w-full h-full object-cover"
+                        alt={aboutContent[activeAbout as keyof typeof aboutContent].title}
+                      />
+                    </div>
+                    <div className="space-y-6">
+                      <h3 className="text-4xl md:text-5xl font-black text-white tracking-tighter">
+                        {aboutContent[activeAbout as keyof typeof aboutContent].title}
+                      </h3>
+                      <div className="space-y-4">
+                        {aboutContent[activeAbout as keyof typeof aboutContent].text.split('\n\n').map((paragraph, i) => (
+                          <p key={i} className="text-xl text-white/80 leading-relaxed font-light">
+                            {paragraph}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </section>
 
