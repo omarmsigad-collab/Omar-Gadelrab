@@ -204,7 +204,40 @@ function App() {
           Projects
         </motion.h2>
 
-        <div className="w-full max-w-6xl">
+        <div className="w-full max-w-6xl space-y-8">
+          {/* One Click Project */}
+          <motion.a 
+            href="https://github.com/omarmsigad-collab/One-Click-Insight"
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ y: -5, scale: 1.01 }}
+            className="group relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-white/5 flex flex-col md:flex-row items-center gap-8 md:gap-12 p-8 md:p-12 transition-all duration-300 hover:bg-white/10"
+          >
+            {/* Image Container */}
+            <div className="w-full md:w-1/2 aspect-square md:aspect-video rounded-2xl overflow-hidden bg-black/20">
+              <img 
+                src="/lmnop.jpg" 
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                alt="One Click Project"
+              />
+            </div>
+
+            {/* Content Container */}
+            <div className="flex-1 space-y-4">
+              <div className="inline-block px-4 py-1 rounded-full bg-[#387fd7]/20 border border-[#387fd7]/30 text-[#387fd7] text-sm font-bold tracking-wider uppercase mb-2">
+                New Project
+              </div>
+              <h3 className="text-4xl md:text-5xl font-bold text-white tracking-tight">One Click</h3>
+              <p className="text-xl text-white/70 leading-relaxed font-light">
+                A sleek macOS application that uses Gemini AI to instantly analyze and summarize anything on your screen or browser with a single click.
+              </p>
+              <div className="flex items-center gap-2 text-[#387fd7] font-bold group-hover:gap-4 transition-all pt-4">
+                View on GitHub 
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+              </div>
+            </div>
+          </motion.a>
+
           {/* DermaNet Project */}
           <motion.a 
             href="https://github.com/omarmsigad-collab/DermaNet"
