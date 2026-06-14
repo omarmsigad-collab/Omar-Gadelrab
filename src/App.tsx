@@ -155,7 +155,7 @@ function App() {
               <img 
                 src="/pro.heic" 
                 alt="Omar Gadelrab" 
-                className="w-full h-full object-cover object-top filter contrast-[1.1] grayscale hover:grayscale-0 transition-all duration-700"
+                className="w-full h-full object-cover object-top filter contrast-[1.1] grayscale-0 hover:grayscale transition-all duration-700"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop';
                 }}
